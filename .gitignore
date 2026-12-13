@@ -1,0 +1,6 @@
+node_modules/
+tools/remotion/out/
+.remotion/
+*.log
+.DS_Store
+Thumbs.db

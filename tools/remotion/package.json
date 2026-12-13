@@ -1,0 +1,22 @@
+{
+  "name": "ftl-flow-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FTL 유스케이스별 모듈 흐름 애니메이션 (Remotion)",
+  "scripts": {
+    "start": "remotion studio",
+    "render": "remotion render",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/web": "^0.0.166",
+    "typescript": "^5.5.0"
+  }
+}
