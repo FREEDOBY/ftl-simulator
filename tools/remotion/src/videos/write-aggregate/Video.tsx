@@ -27,7 +27,7 @@ const PLANE_X = (d: number, pl: number) => DIE_X(d) + 10 + pl * (PLANE_W + 10);
 const SLOT_CX = (p: number) => PLANE_X(Math.floor(p / GEO.PLANES), p % GEO.PLANES) + PLANE_W / 2;
 
 const SceneTitle: React.FC<{n: number; text: string}> = ({n, text}) => (
-  <Label x={240} y={180} size={26} color="#e2e8f0" weight={700}>
+  <Label x={240} y={180} size={30} color="#e2e8f0" weight={700}>
     장면 {n}/4 — {text}
   </Label>
 );
@@ -41,7 +41,7 @@ const AggBand: React.FC<{y: number; chunkOn: (i: number) => boolean}> = ({y, chu
         <g key={p}>
           <Cell x={SLOT_CX(p) - PAGE_W / 2} y={y} w={PAGE_W} h={60} stroke="#64748b" rx={8} />
           {labelOn ? (
-            <Label x={SLOT_CX(p)} y={y + 81} size={14} anchor="middle" color="#93c5fd">
+            <Label x={SLOT_CX(p)} y={y + 81} size={22} anchor="middle" color="#93c5fd">
               NAND page {p}
             </Label>
           ) : null}
@@ -67,7 +67,7 @@ const SpBand: React.FC<{y: number; placed: (p: number) => boolean}> = ({y, place
         <g key={p}>
           <Cell x={SLOT_CX(p) - PAGE_W / 2} y={y} w={PAGE_W} h={70}
             fill={on ? FILLED : 'none'} stroke={on ? ACTIVE : '#64748b'} rx={8} />
-          <Label x={SLOT_CX(p)} y={y + 43} size={17} anchor="middle"
+          <Label x={SLOT_CX(p)} y={y + 43} size={22} anchor="middle"
             color={on ? '#0f172a' : '#64748b'} weight={700}>
             D{Math.floor(p / GEO.PLANES)}P{p % GEO.PLANES}
           </Label>
@@ -89,7 +89,7 @@ const DieBand: React.FC<{
       {Array.from({length: GEO.DIES}, (_, d) => (
         <g key={d}>
           <Cell x={DIE_X(d)} y={y} w={DIE_W} h={200} stroke={pg0(d * 2) || closed ? border : '#475569'} rx={10} />
-          <Label x={DIE_X(d) + DIE_W / 2} y={y + 22} size={16} color={border} weight={700} anchor="middle">Die {d}</Label>
+          <Label x={DIE_X(d) + DIE_W / 2} y={y + 22} size={22} color={border} weight={700} anchor="middle">Die {d}</Label>
           {Array.from({length: GEO.PLANES}, (_, pl) => {
             const p = d * GEO.PLANES + pl;
             const lit0 = pg0(p);
@@ -97,21 +97,21 @@ const DieBand: React.FC<{
             return (
               <g key={pl}>
                 <Cell x={PLANE_X(d, pl)} y={PLANE_Y} w={PLANE_W} h={160} stroke="#64748b" rx={8} />
-                <Label x={SLOT_CX(p)} y={PLANE_Y + 20} size={13} anchor="middle" color="#94a3b8">Plane {pl}</Label>
-                <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 28} w={PAGE_W} h={28}
+                <Label x={SLOT_CX(p)} y={PLANE_Y + 24} size={22} anchor="middle" color="#94a3b8">Plane {pl}</Label>
+                <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 32} w={PAGE_W} h={32}
                   fill={lit0 ? FILLED : 'none'} stroke={lit0 ? ACTIVE : '#475569'} rx={4} />
-                <Label x={SLOT_CX(p)} y={PLANE_Y + 47} size={13} anchor="middle"
+                <Label x={SLOT_CX(p)} y={PLANE_Y + 57} size={22} anchor="middle"
                   weight={700} color={lit0 ? '#0f172a' : '#94a3b8'}>
                   {lit0 ? 'pg0 ✓ sp#1' : 'pg0'}
                 </Label>
-                <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 62} w={PAGE_W} h={28}
+                <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 72} w={PAGE_W} h={32}
                   fill={lit1 ? FILLED : 'none'} stroke={lit1 ? ACTIVE : '#334155'} rx={4} />
-                <Label x={SLOT_CX(p)} y={PLANE_Y + 81} size={13} anchor="middle"
+                <Label x={SLOT_CX(p)} y={PLANE_Y + 97} size={22} anchor="middle"
                   weight={700} color={lit1 ? '#0f172a' : '#94a3b8'}>
                   {lit1 ? 'pg1 ✓ sp#2' : (pg1Label ?? 'pg1')}
                 </Label>
-                <Label x={SLOT_CX(p)} y={PLANE_Y + 128} size={13} anchor="middle" color="#64748b">
-                  ⋮ pg2 ~ pg{GEO.BLOCK_PAGES - 1}
+                <Label x={SLOT_CX(p)} y={PLANE_Y + 140} size={22} anchor="middle" color="#64748b">
+                  ⋮ pg2~{GEO.BLOCK_PAGES - 1}
                 </Label>
               </g>
             );
@@ -128,11 +128,11 @@ const SceneAgg: React.FC = () => {
   return (
     <g>
       <SceneTitle n={1} text="집계 — logical page(4KB) × 4 = NAND page(16KB)" />
-      <Label x={240} y={330} size={17} color="#94a3b8">
+      <Label x={240} y={330} size={22} color="#94a3b8">
         HOST에서 4KB(logical page, LPN) 쓰기가 유입 — NAND는 16KB 미만으로 program할 수 없으므로 4개씩 모은다 (FR-2.1)
       </Label>
       <AggBand y={420} chunkOn={(i) => t >= 20 + i * 3} />
-      <Label x={240} y={600} size={16} color={t >= 120 ? '#e2e8f0' : '#334155'} weight={700}>
+      <Label x={240} y={600} size={22} color={t >= 120 ? '#e2e8f0' : '#334155'} weight={700}>
         NAND page 8개 완성 — 이제 어느 die·plane에 쓸지 배치한다 (다음 장면)
       </Label>
     </g>
@@ -154,7 +154,7 @@ const SceneAsm: React.FC = () => {
         ) : null
       )}
       <SpBand y={525} placed={placed} />
-      <Label x={240} y={660} size={16} color={t >= 90 ? '#e2e8f0' : '#334155'} weight={700}>
+      <Label x={240} y={660} size={22} color={t >= 90 ? '#e2e8f0' : '#334155'} weight={700}>
         NAND page p → die ⌊p/2⌋ · plane p%2 — 8개 묶음 = superpage 128KB (병렬성의 단위)
       </Label>
     </g>
@@ -177,7 +177,7 @@ const SceneDist: React.FC = () => {
           ))
         : null}
       <DieBand y={400} pg0={(p) => t >= 55} />
-      <Label x={240} y={660} size={16} color={t >= 70 ? '#e2e8f0' : '#334155'} weight={700}>
+      <Label x={240} y={660} size={22} color={t >= 70 ? '#e2e8f0' : '#334155'} weight={700}>
         plane 8개의 같은 page offset(pg0) 묶음 = superpage — 8 × 16KB가 한 번에 program된다
       </Label>
     </g>
@@ -200,25 +200,25 @@ const SceneAppend: React.FC = () => {
               stroke={ACTIVE} strokeWidth={4} strokeLinecap="round" />
           ))
         : null}
-      <Label x={240} y={240} size={16} color={t < 60 ? ACTIVE : '#64748b'} weight={700}>
+      <Label x={240} y={240} size={22} color={t < 60 ? ACTIVE : '#64748b'} weight={700}>
         다음 superpage(#2) 도착 — 같은 블록의 pg1에 append (건너뛰기·되돌아가기 금지, 순차 program)
       </Label>
       <DieBand y={330} pg0={() => true} pg1={() => t >= 55} closed={closed}
-        pg1Label={t < 55 ? 'pg1 ◀ write pointer' : undefined} />
+        pg1Label={t < 55 ? 'pg1 ◀' : undefined} />
       {t >= 90 && !closed ? (
-        <Label x={960} y={600} size={17} anchor="middle" color={ACTIVE} weight={700}>
+        <Label x={960} y={600} size={22} anchor="middle" color={ACTIVE} weight={700}>
           superpage #{spCount} … write pointer가 pg{Math.min(GEO.BLOCK_PAGES - 1, spCount - 1)}까지 전진 (중간에 쉬었다 이어 써도 됨 — 오픈 블록)
         </Label>
       ) : null}
       {closed ? (
         <g>
-          <Label x={960} y={600} size={20} anchor="middle" color="#fb923c" weight={700}>
+          <Label x={960} y={600} size={22} anchor="middle" color="#fb923c" weight={700}>
             pg{GEO.BLOCK_PAGES - 1}까지 가득 참 → CLOSE — erase 전까지 이 블록엔 더 못 쓴다
           </Label>
-          <Label x={960} y={636} size={15} anchor="middle" color="#94a3b8">
+          <Label x={960} y={636} size={22} anchor="middle" color="#94a3b8">
             이후 overwrite가 쌓이면 invalid 누적 → GC victim 후보 (→ GC 영상으로 이어짐)
           </Label>
-          <Label x={960} y={670} size={14} anchor="middle" color="#64748b">
+          <Label x={960} y={670} size={22} anchor="middle" color="#64748b">
             ※ Flush/FUA로 중간에 닫아야 하면 미완성 superpage의 빈 슬롯을 padding으로 채워 close (결정 사항)
           </Label>
         </g>

@@ -46,8 +46,8 @@ const ROWS = 8;
 const HDR_Y = 586;
 const ROW_Y = (r: number) => HDR_Y + 34 + r * ROW_H;
 // 세그먼트 오버뷰 (오른쪽)
-const SEG_W = 112;
-const SEG_X = (s: number) => 740 + s * 122;
+const SEG_W = 130;
+const SEG_X = (s: number) => 710 + s * 140;
 const SEG_Y = 586;
 
 const NUM_LPN = 8192;
@@ -115,9 +115,20 @@ const MapWriteScenariosView: React.FC = () => {
             <g key={p}>
               <Cell x={SLOT_CX(p) - PAGE_W / 2} y={205} w={PAGE_W} h={60} stroke="#64748b" rx={8} />
               {labelOn ? (
-                <Label x={SLOT_CX(p)} y={286} size={ran ? 11 : 13} anchor="middle" color="#93c5fd">
-                  {ran ? pageLpns.join('·') : `LPN ${p * 4}–${p * 4 + 3}`}
-                </Label>
+                ran ? (
+                  <>
+                    <Label x={SLOT_CX(p)} y={288} size={22} anchor="middle" color="#93c5fd">
+                      {pageLpns[0]}·{pageLpns[1]}
+                    </Label>
+                    <Label x={SLOT_CX(p)} y={314} size={22} anchor="middle" color="#93c5fd">
+                      {pageLpns[2]}·{pageLpns[3]}
+                    </Label>
+                  </>
+                ) : (
+                  <Label x={SLOT_CX(p)} y={288} size={22} anchor="middle" color="#93c5fd">
+                    LPN {p * 4}–{p * 4 + 3}
+                  </Label>
+                )
               ) : null}
               {pageLpns.map((_, s) => {
                 const on = t >= chunkT(p * 4 + s);
@@ -147,25 +158,25 @@ const MapWriteScenariosView: React.FC = () => {
           <g key={d}>
             <Cell x={DIE_X(d)} y={DIE_Y} w={DIE_W} h={200}
               stroke={t >= progT(d * 2) ? '#34d399' : '#475569'} rx={10} />
-            <Label x={DIE_X(d) + DIE_W / 2} y={DIE_Y + 22} size={16} color="#34d399" weight={700} anchor="middle">Die {d}</Label>
+            <Label x={DIE_X(d) + DIE_W / 2} y={DIE_Y + 22} size={22} color="#34d399" weight={700} anchor="middle">Die {d}</Label>
             {Array.from({length: GEO.PLANES}, (_, pl) => {
               const p = d * GEO.PLANES + pl;
               const lit = t >= progT(p) + 8;
               return (
                 <g key={pl}>
                   <Cell x={PLANE_X(d, pl)} y={PLANE_Y} w={PLANE_W} h={160} stroke="#64748b" rx={8} />
-                  <Label x={SLOT_CX(p)} y={PLANE_Y + 20} size={13} anchor="middle" color="#94a3b8">
+                  <Label x={SLOT_CX(p)} y={PLANE_Y + 24} size={22} anchor="middle" color="#94a3b8">
                     Plane {pl}
                   </Label>
-                  <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 28} w={PAGE_W} h={28}
+                  <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 32} w={PAGE_W} h={32}
                     fill={lit ? FILLED : 'none'} stroke={lit ? ACTIVE : '#475569'} rx={4} />
-                  <Label x={SLOT_CX(p)} y={PLANE_Y + 47} size={13} anchor="middle"
+                  <Label x={SLOT_CX(p)} y={PLANE_Y + 56} size={22} anchor="middle"
                     weight={lit ? 700 : 400} color={lit ? '#0f172a' : '#64748b'}>
-                    {lit ? `D${d}P${pl} · pg0` : 'pg 0'}
+                    {lit ? `D${d}P${pl}·pg0` : 'pg 0'}
                   </Label>
-                  <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 62} w={PAGE_W} h={28} stroke="#334155" rx={4} />
-                  <Label x={SLOT_CX(p)} y={PLANE_Y + 81} size={13} anchor="middle" color="#475569">pg 1</Label>
-                  <Label x={SLOT_CX(p)} y={PLANE_Y + 128} size={14} anchor="middle" color="#475569">
+                  <Cell x={PLANE_X(d, pl) + 10} y={PLANE_Y + 72} w={PAGE_W} h={32} stroke="#334155" rx={4} />
+                  <Label x={SLOT_CX(p)} y={PLANE_Y + 96} size={22} anchor="middle" color="#475569">pg 1</Label>
+                  <Label x={SLOT_CX(p)} y={PLANE_Y + 140} size={22} anchor="middle" color="#475569">
                     ⋮ {GEO.BLOCK_PAGES}
                   </Label>
                 </g>
@@ -175,15 +186,15 @@ const MapWriteScenariosView: React.FC = () => {
         ))}
 
         {/* ─ L2P 맵 "표" — 행 = 엔트리, 열 = LPN(index) | PPN(값) ─ */}
-        <Label x={TBL_X} y={566} size={17} color="#e2e8f0" weight={700}>
-          L2P 맵 테이블&nbsp;&nbsp;<tspan fill="#93c5fd" fontFamily="Consolas, monospace">ppn_t l2p[{NUM_LPN}]</tspan>
-          &nbsp;&nbsp;(표시 구간: [{winStart}..{winStart + ROWS - 1}])
+        <Label x={TBL_X} y={566} size={22} color="#e2e8f0" weight={700}>
+          L2P 맵&nbsp;&nbsp;<tspan fill="#93c5fd" fontFamily="Consolas, monospace">l2p[{NUM_LPN}]</tspan>
+          &nbsp;&nbsp;창 [{winStart}..{winStart + ROWS - 1}]
         </Label>
         {/* 헤더 행 */}
         <Cell x={TBL_X} y={HDR_Y} w={COL_LPN_W} h={30} stroke="#64748b" rx={4} fill="#1e293b" />
         <Cell x={TBL_X + COL_LPN_W} y={HDR_Y} w={COL_PPN_W} h={30} stroke="#64748b" rx={4} fill="#1e293b" />
-        <Label x={TBL_X + COL_LPN_W / 2} y={HDR_Y + 21} size={14} anchor="middle" color="#e2e8f0" weight={700}>LPN (index)</Label>
-        <Label x={TBL_X + COL_LPN_W + COL_PPN_W / 2} y={HDR_Y + 21} size={14} anchor="middle" color="#e2e8f0" weight={700}>PPN (값, 4B)</Label>
+        <Label x={TBL_X + COL_LPN_W / 2} y={HDR_Y + 22} size={22} anchor="middle" color="#e2e8f0" weight={700}>LPN (index)</Label>
+        <Label x={TBL_X + COL_LPN_W + COL_PPN_W / 2} y={HDR_Y + 22} size={22} anchor="middle" color="#e2e8f0" weight={700}>PPN (값, 4B)</Label>
         {/* 데이터 행 — 창은 갱신 index를 따라 이동 */}
         {Array.from({length: ROWS}, (_, r) => {
           const idx = winStart + r;
@@ -195,28 +206,28 @@ const MapWriteScenariosView: React.FC = () => {
               <Cell x={TBL_X} y={ROW_Y(r)} w={COL_LPN_W} h={ROW_H - 3} stroke={rowStroke} rx={4} />
               <Cell x={TBL_X + COL_LPN_W} y={ROW_Y(r)} w={COL_PPN_W} h={ROW_H - 3} stroke={rowStroke} rx={4}
                 fill={isLatest ? 'rgba(251,191,36,0.18)' : val ? 'rgba(96,165,250,0.12)' : 'none'} />
-              <Label x={TBL_X + COL_LPN_W / 2} y={ROW_Y(r) + 21} size={14} anchor="middle"
+              <Label x={TBL_X + COL_LPN_W / 2} y={ROW_Y(r) + 23} size={22} anchor="middle"
                 color={isLatest ? ACTIVE : '#cbd5e1'}>{idx}</Label>
-              <Label x={TBL_X + COL_LPN_W + COL_PPN_W / 2} y={ROW_Y(r) + 21} size={14} anchor="middle"
+              <Label x={TBL_X + COL_LPN_W + COL_PPN_W / 2} y={ROW_Y(r) + 23} size={22} anchor="middle"
                 color={isLatest ? ACTIVE : val ? '#93c5fd' : '#475569'} weight={val ? 700 : 400}>
                 {val ?? '— (unmapped)'}
               </Label>
             </g>
           );
         })}
-        <Label x={TBL_X + (COL_LPN_W + COL_PPN_W) / 2} y={ROW_Y(ROWS) + 14} size={14} anchor="middle" color="#475569">
+        <Label x={TBL_X + (COL_LPN_W + COL_PPN_W) / 2} y={ROW_Y(ROWS) + 18} size={22} anchor="middle" color="#475569">
           ⋮ (총 {NUM_LPN} 행)
         </Label>
         {/* 갱신 경로: plane → 표의 해당 행 */}
         {latestE >= 0 && latestLpn >= winStart && latestLpn < winStart + ROWS ? (
-          <line x1={SLOT_CX(latestP)} y1={PLANE_Y + 56}
+          <line x1={SLOT_CX(latestP)} y1={PLANE_Y + 64}
             x2={TBL_X + COL_LPN_W + COL_PPN_W + 6} y2={ROW_Y(latestLpn - winStart) + 15}
             stroke={ACTIVE} strokeWidth={1.5} strokeDasharray="4 4" opacity={0.7} />
         ) : null}
 
         {/* ─ 세그먼트 오버뷰 — 표를 1024행(4KB)씩 자른 flush 단위 ─ */}
-        <Label x={SEG_X(0)} y={566} size={15} color="#94a3b8">
-          세그먼트 = 맵 테이블을 4K 단위로 관리하기 위한 분할 (1024행 × 4B) — dirty만 NAND에 flush (FR-1.4)
+        <Label x={SEG_X(0)} y={566} size={22} color="#94a3b8">
+          세그먼트 = 표를 1024행(4KB)씩 자른 flush 단위 — dirty만 flush (FR-1.4)
         </Label>
         {(() => {
           // 세그먼트별 기록 수·틱 좌표 — 기록 순서대로 왼쪽부터 쌓아 누적이 보이게 한다
@@ -227,7 +238,7 @@ const MapWriteScenariosView: React.FC = () => {
               const seg = Math.floor(lpn / 1024);
               const k = segCount[seg] ?? 0;
               segCount[seg] = k + 1;
-              return {seg, x: SEG_X(seg) + 6 + k * 5};
+              return {seg, x: SEG_X(seg) + 6 + k * 3.7};
             })
             .filter(Boolean) as {seg: number; x: number}[];
           return (
@@ -240,20 +251,17 @@ const MapWriteScenariosView: React.FC = () => {
                     <Cell x={SEG_X(s)} y={SEG_Y} w={SEG_W} h={64}
                       stroke={dirty ? ACTIVE : '#475569'} rx={6}
                       fill={dirty ? 'rgba(251,191,36,0.08)' : 'none'} />
-                    <Label x={SEG_X(s) + 8} y={SEG_Y + 18} size={12}
+                    <Label x={SEG_X(s) + 8} y={SEG_Y + 26} size={22}
                       color={dirty ? ACTIVE : '#64748b'}>seg {s}</Label>
                     {n > 0 ? (
-                      <Label x={SEG_X(s) + SEG_W - 8} y={SEG_Y + 18} size={12} anchor="end"
-                        color={ACTIVE} weight={700}>✎ {n}</Label>
+                      <Label x={SEG_X(s) + SEG_W - 8} y={SEG_Y + 26} size={22} anchor="end"
+                        color={ACTIVE} weight={700}>✎{n}</Label>
                     ) : null}
-                    <Label x={SEG_X(s) + SEG_W / 2} y={SEG_Y + 34} size={10} anchor="middle" color="#475569">
-                      행 {s * 1024}~{s * 1024 + 1023}
-                    </Label>
                   </g>
                 );
               })}
               {ticks.map((tk, i) => (
-                <Cell key={i} x={tk.x} y={SEG_Y + 42} w={4} h={14} fill={ACTIVE} rx={1.5} />
+                <Cell key={i} x={tk.x} y={SEG_Y + 42} w={3} h={14} fill={ACTIVE} rx={1.5} />
               ))}
             </g>
           );
@@ -265,7 +273,7 @@ const MapWriteScenariosView: React.FC = () => {
             stroke="#64748b" strokeWidth={1.5} strokeDasharray="3 3" />
         ) : null}
         {t >= DONE_T ? (
-          <Label x={SEG_X(0)} y={700} size={19} color="#e2e8f0" weight={700}>
+          <Label x={SEG_X(0)} y={700} size={22} color="#e2e8f0" weight={700}>
             dirty 세그먼트 {dirtySegs.size}개 — 맵 flush {dirtySegs.size * 4}KB
           </Label>
         ) : null}
@@ -274,10 +282,10 @@ const MapWriteScenariosView: React.FC = () => {
         {frame >= SUMMARY_AT ? (
           <g>
             <rect x={740} y={724} width={976} height={116} rx={12} fill="#1e293b" />
-            <Label x={1228} y={766} size={20} anchor="middle" color="#e2e8f0" weight={700}>
+            <Label x={1228} y={766} size={22} anchor="middle" color="#e2e8f0" weight={700}>
               물리 배치·program 비용 동일 — dirty 세그먼트 Seq {seqDirty}개({seqDirty * 4}KB) vs Ran {ranDirty}개({ranDirty * 4}KB)
             </Label>
-            <Label x={1228} y={802} size={16} anchor="middle" color="#94a3b8">
+            <Label x={1228} y={804} size={22} anchor="middle" color="#94a3b8">
               Random은 맵 flush(메타 쓰기)↑ · overwrite 시 invalid가 superblock 전역에 분산 → GC 비용↑
             </Label>
           </g>
@@ -293,25 +301,25 @@ const MapWriteScenariosView: React.FC = () => {
             {/* 세그먼트 행 */}
             {Array.from({length: 4}, (_, s) => (
               <g key={s}>
-                <Cell x={460 + s * 190} y={290} w={170} h={64} stroke={ACTIVE} rx={8}
+                <Cell x={400 + s * 205} y={290} w={190} h={72} stroke={ACTIVE} rx={8}
                   fill={s === 0 ? 'rgba(251,191,36,0.08)' : 'none'} />
-                <Label x={545 + s * 190} y={318} size={15} anchor="middle" color={ACTIVE} weight={700}>seg {s}</Label>
-                <Label x={545 + s * 190} y={340} size={11} anchor="middle" color="#94a3b8">4KB · 1024 엔트리</Label>
+                <Label x={495 + s * 205} y={320} size={22} anchor="middle" color={ACTIVE} weight={700}>seg {s}</Label>
+                <Label x={495 + s * 205} y={350} size={22} anchor="middle" color="#94a3b8">4KB·1024행</Label>
               </g>
             ))}
-            <Label x={1250} y={328} size={18} color="#64748b">… (dirty 세그먼트만 NAND에 flush)</Label>
+            <Label x={1230} y={332} size={22} color="#64748b">… (dirty 세그먼트만 NAND에 flush)</Label>
             {/* 디렉토리 */}
-            <line x1={545} y1={356} x2={880} y2={438} stroke="#e879f9" strokeWidth={2} strokeDasharray="5 5" />
-            <line x1={1115} y1={356} x2={1000} y2={438} stroke="#e879f9" strokeWidth={2} strokeDasharray="5 5" />
-            <Cell x={660} y={442} w={600} h={62} stroke="#e879f9" rx={10} />
-            <Label x={960} y={470} size={17} anchor="middle" color="#f0abfc" weight={700}>
-              디렉토리 (map of map) — 각 세그먼트가 NAND 어디에 있는지(PBA 목록)
+            <line x1={495} y1={364} x2={880} y2={438} stroke="#e879f9" strokeWidth={2} strokeDasharray="5 5" />
+            <line x1={1110} y1={364} x2={1000} y2={438} stroke="#e879f9" strokeWidth={2} strokeDasharray="5 5" />
+            <Cell x={610} y={442} w={700} h={84} stroke="#e879f9" rx={10} />
+            <Label x={960} y={476} size={22} anchor="middle" color="#f0abfc" weight={700}>
+              디렉토리 (map of map) — 각 세그먼트의 NAND 위치(PBA 목록)
             </Label>
-            <Label x={960} y={492} size={12} anchor="middle" color="#94a3b8">세그먼트를 flush할 때마다 여기의 PBA도 갱신된다</Label>
+            <Label x={960} y={508} size={22} anchor="middle" color="#94a3b8">세그먼트를 flush할 때마다 여기의 PBA도 갱신된다</Label>
             {/* 루트 */}
-            <line x1={960} y1={506} x2={960} y2={548} stroke={ACTIVE} strokeWidth={2} strokeDasharray="5 5" />
-            <Cell x={790} y={552} w={340} h={56} stroke={ACTIVE} rx={10} />
-            <Label x={960} y={586} size={16} anchor="middle" color={ACTIVE} weight={700}>
+            <line x1={960} y1={526} x2={960} y2={548} stroke={ACTIVE} strokeWidth={2} strokeDasharray="5 5" />
+            <Cell x={720} y={552} w={480} h={60} stroke={ACTIVE} rx={10} />
+            <Label x={960} y={589} size={22} anchor="middle" color={ACTIVE} weight={700}>
               루트 — 체크포인트에 포함 (부팅 복구의 출발점)
             </Label>
             {/* 크기 계산 */}
@@ -319,7 +327,7 @@ const MapWriteScenariosView: React.FC = () => {
             <Label x={960} y={716} size={22} anchor="middle" color="#e2e8f0" weight={700}>
               1TB ÷ 4KB = 256M 엔트리 × 4B = 맵 테이블 약 1GB (용량의 0.1%)
             </Label>
-            <Label x={960} y={756} size={17} anchor="middle" color="#94a3b8">
+            <Label x={960} y={758} size={22} anchor="middle" color="#94a3b8">
               DRAM에 전부 못 올리는 구성 → 세그먼트 단위 demand loading + dirty flush (FR-1.4)
             </Label>
           </g>

@@ -24,25 +24,27 @@ export const ModuleBox: React.FC<{
     <g transform={`translate(${m.x}, ${m.y}) scale(${scale})`} opacity={opacity}>
       <rect x={-w / 2} y={-NODE_H / 2} width={w} height={NODE_H} rx={12}
         fill="#1e293b" stroke={border} strokeWidth={pulse > 0.01 ? 5 : 2.5} />
-      <text y={m.sub ? -5 : 8} fill="#f1f5f9" fontSize={22} fontWeight={700}
+      <text y={m.sub ? -8 : 8} fill="#f1f5f9" fontSize={22} fontWeight={700}
         textAnchor="middle" style={{fontFamily: FONT}}>{m.label}</text>
       {m.sub ? (
-        <text y={21} fill="#94a3b8" fontSize={14} textAnchor="middle"
+        <text y={24} fill="#94a3b8" fontSize={22} textAnchor="middle"
           style={{fontFamily: FONT}}>{m.sub}</text>
       ) : null}
     </g>
   );
 };
 
+// 사각형 경계와의 실제 교차점 — 와이드 박스(w=1100)의 대각선 화살표가
+// 박스 밖 엉뚱한 지점에서 출발하지 않도록 변 단위로 계산한다.
 const edgePoint = (from: ArchModule, to: ArchModule) => {
   const w = (from.w ?? NODE_W) / 2;
+  const h = NODE_H / 2;
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len;
-  const uy = dy / len;
-  const offset = Math.abs(ux) * w + Math.abs(uy) * (NODE_H / 2);
-  return {x: from.x + ux * (offset + 5), y: from.y + uy * (offset + 5)};
+  const t = 1 / Math.max(Math.abs(dx) / w, Math.abs(dy) / h, 1e-9);
+  const k = Math.min(t + 5 / len, 0.48);
+  return {x: from.x + dx * k, y: from.y + dy * k};
 };
 
 const Arrow: React.FC<{
@@ -80,10 +82,14 @@ const ArrowLabel: React.FC<{
   if (!label || !visible) return null;
   const s = edgePoint(from, to);
   const e = edgePoint(to, from);
+  const mx = (s.x + e.x) / 2;
+  const my = (s.y + e.y) / 2;
+  // 수직에 가까운 화살표는 라벨을 선 옆으로 — 좁은 상하 틈에서 박스 글자와 겹치지 않게
+  const vertical = Math.abs(e.x - s.x) < 60;
   return (
-    <text x={(s.x + e.x) / 2} y={(s.y + e.y) / 2 - 12}
-      fill={active ? ACTIVE : '#cbd5e1'} fontSize={20} fontWeight={600}
-      textAnchor="middle" style={{fontFamily: FONT}}
+    <text x={vertical ? mx + 16 : mx} y={vertical ? my + 8 : my - 12}
+      fill={active ? ACTIVE : '#cbd5e1'} fontSize={22} fontWeight={600}
+      textAnchor={vertical ? 'start' : 'middle'} style={{fontFamily: FONT}}
       stroke={BG} strokeWidth={6} paintOrder="stroke" opacity={active ? 1 : 0.75}>
       {label}
     </text>
@@ -127,7 +133,7 @@ const StaticArchView: React.FC = () => {
           return <ModuleBox key={m.id} m={m} opacity={appear} pulse={0} />;
         })}
         {BOUNDARIES.map((b) => (
-          <text key={b.y} x={960} y={b.y} fill="#64748b" fontSize={17}
+          <text key={b.y} x={960} y={b.y} fill="#64748b" fontSize={22}
             textAnchor="middle" style={{fontFamily: FONT}}
             opacity={interpolate(frame, [20 + b.row * 22, 40 + b.row * 22], [0, 1],
               {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}>

@@ -17,7 +17,7 @@ const M1 = 140, M2 = 110, M3 = 130;
 const DURATION = M1 + M2 + M3;
 
 const SceneTitle: React.FC<{n: number; text: string}> = ({n, text}) => (
-  <Label x={240} y={180} size={26} color="#e2e8f0" weight={700}>
+  <Label x={240} y={180} size={30} color="#e2e8f0" weight={700}>
     장면 {n}/3 — {text}
   </Label>
 );
@@ -31,20 +31,20 @@ const L2pExcerpt: React.FC<{x: number; y: number; swapped: boolean; hot: boolean
   ];
   return (
     <g>
-      <Cell x={x} y={y} w={120} h={30} stroke="#64748b" rx={4} fill="#1e293b" />
-      <Cell x={x + 120} y={y} w={280} h={30} stroke="#64748b" rx={4} fill="#1e293b" />
-      <Label x={x + 60} y={y + 21} size={14} anchor="middle" color="#e2e8f0" weight={700}>LPN (index)</Label>
-      <Label x={x + 260} y={y + 21} size={14} anchor="middle" color="#e2e8f0" weight={700}>PPN (값, 4B)</Label>
+      <Cell x={x} y={y} w={160} h={34} stroke="#64748b" rx={4} fill="#1e293b" />
+      <Cell x={x + 160} y={y} w={300} h={34} stroke="#64748b" rx={4} fill="#1e293b" />
+      <Label x={x + 80} y={y + 24} size={22} anchor="middle" color="#e2e8f0" weight={700}>LPN (index)</Label>
+      <Label x={x + 310} y={y + 24} size={22} anchor="middle" color="#e2e8f0" weight={700}>PPN (값, 4B)</Label>
       {rows.map((r, i) => {
         const isTarget = r.lpn === 100;
         const stroke = isTarget && hot ? ACTIVE : '#475569';
         return (
           <g key={r.lpn}>
-            <Cell x={x} y={y + 34 + i * 38} w={120} h={34} stroke={stroke} rx={4} />
-            <Cell x={x + 120} y={y + 34 + i * 38} w={280} h={34} stroke={stroke} rx={4}
+            <Cell x={x} y={y + 38 + i * 40} w={160} h={36} stroke={stroke} rx={4} />
+            <Cell x={x + 160} y={y + 38 + i * 40} w={300} h={36} stroke={stroke} rx={4}
               fill={isTarget && swapped ? 'rgba(251,191,36,0.15)' : 'none'} />
-            <Label x={x + 60} y={y + 57 + i * 38} size={14} anchor="middle" color="#cbd5e1">{r.lpn}</Label>
-            <Label x={x + 260} y={y + 57 + i * 38} size={14} anchor="middle"
+            <Label x={x + 80} y={y + 63 + i * 40} size={22} anchor="middle" color="#cbd5e1">{r.lpn}</Label>
+            <Label x={x + 310} y={y + 63 + i * 40} size={22} anchor="middle"
               color={isTarget && swapped ? ACTIVE : '#93c5fd'} weight={700}>
               {r.ppn}
             </Label>
@@ -64,27 +64,27 @@ const SceneMeta: React.FC = () => {
   return (
     <g>
       <SceneTitle n={1} text="쓰기 1건 → 메타 2종이 함께 움직인다: L2P · VPC" />
-      <Label x={240} y={265} size={17} color="#94a3b8">
+      <Label x={240} y={265} size={22} color="#94a3b8">
         전제: LPN 100의 새 데이터가 Blk B(pg0·o0)에 program 완료 — 이제 메타가 따라와야 한다
       </Label>
-      <Label x={240} y={318} size={16} color="#e2e8f0" weight={700}>① L2P 표 — l2p[100] 원자적 교체 (단일 직렬화 지점, FR-1.2)</Label>
+      <Label x={240} y={318} size={22} color="#e2e8f0" weight={700}>① L2P 표 — l2p[100] 원자적 교체 (단일 직렬화 지점, FR-1.2)</Label>
       <L2pExcerpt x={240} y={335} swapped={swapped} hot={swapped && t < 70} />
       {swapped ? (
-        <Label x={680} y={430} size={15} color={ACTIVE}>← BlkA·pg4 → BlkB·pg0 교체 — 구버전은 이 순간 invalid</Label>
+        <Label x={240} y={520} size={22} color={ACTIVE}>BlkA·pg4 → BlkB·pg0 교체 — 구버전은 이 순간 invalid</Label>
       ) : null}
 
-      <Label x={1100} y={318} size={16} color="#e2e8f0" weight={700}>② VPC — 양쪽 블록이 동시에 갱신 (BlockAllocator)</Label>
+      <Label x={1100} y={318} size={22} color="#e2e8f0" weight={700}>② VPC — 양쪽 블록이 동시에 갱신 (BlockAllocator)</Label>
       <Cell x={1100} y={340} w={330} h={110} stroke={vpcA ? INVALID : '#475569'} rx={10} />
-      <Label x={1265} y={375} size={17} anchor="middle" color="#cbd5e1" weight={700}>Blk A (구버전 위치)</Label>
-      <Label x={1265} y={415} size={19} anchor="middle" color={vpcA ? '#f87171' : '#94a3b8'} weight={700}>
+      <Label x={1265} y={375} size={22} anchor="middle" color="#cbd5e1" weight={700}>Blk A (구버전 위치)</Label>
+      <Label x={1265} y={415} size={22} anchor="middle" color={vpcA ? '#f87171' : '#94a3b8'} weight={700}>
         VPC 5 {vpcA ? '→ 4 (invalid +1)' : ''}
       </Label>
       <Cell x={1470} y={340} w={330} h={110} stroke={vpcB ? ACTIVE : '#475569'} rx={10} />
-      <Label x={1635} y={375} size={17} anchor="middle" color="#cbd5e1" weight={700}>Blk B (신규 위치)</Label>
-      <Label x={1635} y={415} size={19} anchor="middle" color={vpcB ? '#34d399' : '#94a3b8'} weight={700}>
+      <Label x={1635} y={375} size={22} anchor="middle" color="#cbd5e1" weight={700}>Blk B (신규 위치)</Label>
+      <Label x={1635} y={415} size={22} anchor="middle" color={vpcB ? '#34d399' : '#94a3b8'} weight={700}>
         VPC 5 {vpcB ? '→ 6 (valid +1)' : ''}
       </Label>
-      <Label x={240} y={560} size={16} color={vpcB ? '#e2e8f0' : '#334155'} weight={700}>
+      <Label x={240} y={575} size={22} color={vpcB ? '#e2e8f0' : '#334155'} weight={700}>
         이 셋(L2P·VPC×2)은 항상 한 세트로 움직인다 — 어긋나면 데이터 정합성 깨짐. 그런데 전부 DRAM이다 → SPO에 날아간다 (다음 장면)
       </Label>
     </g>
@@ -99,10 +99,10 @@ const SceneJournal: React.FC = () => {
   return (
     <g>
       <SceneTitle n={2} text="journal 적재 — DRAM 메타를 복구 가능하게 만드는 기록 (FR-6.2)" />
-      <Label x={240} y={265} size={17} color="#94a3b8">
+      <Label x={240} y={265} size={22} color="#94a3b8">
         방금의 변경(l2p[100] = BlkB·pg0·o0)을 journal 버퍼에 한 줄 추가 — SPO 후 체크포인트 이후 변경분을 재생(replay)하는 재료
       </Label>
-      <Label x={240} y={330} size={16} color="#e2e8f0" weight={700}>journal 버퍼 (MetaRecovery 소유, DRAM)</Label>
+      <Label x={240} y={330} size={22} color="#e2e8f0" weight={700}>journal 버퍼 (MetaRecovery 소유, DRAM)</Label>
       {Array.from({length: 6}, (_, i) => {
         const occupied = i < 4 || (i === 4 && added);
         const isNew = i === 4 && added;
@@ -112,23 +112,23 @@ const SceneJournal: React.FC = () => {
               stroke={isNew ? ACTIVE : '#64748b'} rx={8}
               fill={occupied ? (isNew ? 'rgba(251,191,36,0.2)' : 'rgba(232,121,249,0.12)') : 'none'} />
             {occupied ? (
-              <Label x={240 + i * 250 + 115} y={386} size={14} anchor="middle"
+              <Label x={240 + i * 250 + 115} y={386} size={22} anchor="middle"
                 color={isNew ? ACTIVE : '#f0abfc'} weight={isNew ? 700 : 400}>
                 {isNew ? 'L100→BlkB·0·0' : JOURNAL[i]}
               </Label>
             ) : (
-              <Label x={240 + i * 250 + 115} y={386} size={13} anchor="middle" color="#475569">(빈 슬롯)</Label>
+              <Label x={240 + i * 250 + 115} y={386} size={22} anchor="middle" color="#475569">(빈 슬롯)</Label>
             )}
           </g>
         );
       })}
       {added ? (
-        <Label x={240 + 4 * 250 + 115} y={440} size={14} anchor="middle" color={ACTIVE} weight={700}>▲ 방금 추가</Label>
+        <Label x={240 + 4 * 250 + 115} y={440} size={22} anchor="middle" color={ACTIVE} weight={700}>▲ 방금 추가</Label>
       ) : null}
-      <Label x={240} y={540} size={15} color={t >= 70 ? '#94a3b8' : '#334155'}>
+      <Label x={240} y={540} size={22} color={t >= 70 ? '#94a3b8' : '#334155'}>
         journal 한 줄 = "어느 LPN이 어디로 갔나" — 체크포인트(주기적 전체 스냅샷) 사이의 증분 기록
       </Label>
-      <Label x={240} y={572} size={15} color={t >= 90 ? '#94a3b8' : '#334155'}>
+      <Label x={240} y={572} size={22} color={t >= 90 ? '#94a3b8' : '#334155'}>
         아직 DRAM에만 있다 — 버퍼가 차면 NAND로 내려야 비로소 SPO에 안전해진다 (다음 장면)
       </Label>
     </g>
@@ -144,16 +144,16 @@ const SceneFlush: React.FC = () => {
   return (
     <g>
       <SceneTitle n={3} text="임계치 도달 → NAND 메타 영역에 flush" />
-      <Label x={240} y={330} size={16} color="#e2e8f0" weight={700}>
+      <Label x={240} y={330} size={22} color="#e2e8f0" weight={700}>
         journal 버퍼 {full && !flushed ? '— 6/6 가득 참!' : flushed ? '— flush 후 비워짐' : ''}
       </Label>
       {Array.from({length: 6}, (_, i) => (
         <g key={i}>
-          <Cell x={240 + i * 180} y={350} w={160} h={56}
+          <Cell x={240 + i * 180} y={350} w={172} h={56}
             stroke={full && !flushed ? ACTIVE : '#64748b'} rx={8}
             fill={!flushed ? 'rgba(232,121,249,0.12)' : 'none'} />
           {!flushed ? (
-            <Label x={240 + i * 180 + 80} y={384} size={12} anchor="middle" color="#f0abfc">
+            <Label x={240 + i * 180 + 86} y={384} size={22} anchor="middle" color="#f0abfc">
               {i === 4 ? 'L100→BlkB·0·0' : i === 5 ? 'L260→BlkB·0·1' : JOURNAL[i]}
             </Label>
           ) : null}
@@ -165,17 +165,17 @@ const SceneFlush: React.FC = () => {
       ) : null}
       <Cell x={1470} y={344} w={330} h={70} stroke={flushed ? '#34d399' : '#475569'} rx={10}
         fill={flushed ? 'rgba(52,211,153,0.15)' : 'none'} />
-      <Label x={1635} y={386} size={17} anchor="middle" color="#34d399" weight={700}>NAND 메타 영역</Label>
-      <Label x={240} y={500} size={15} color={t >= 60 ? '#94a3b8' : '#334155'}>
+      <Label x={1635} y={386} size={22} anchor="middle" color="#34d399" weight={700}>NAND 메타 영역</Label>
+      <Label x={240} y={500} size={22} color={t >= 60 ? '#94a3b8' : '#334155'}>
         flush 조건: 버퍼 임계치 도달 · Flush/FUA 명령 · 체크포인트 시점 — 이것도 NAND 쓰기다 (메타 WAF의 일부)
       </Label>
       {flushed ? (
         <g>
           <rect x={240} y={560} width={1480} height={110} rx={12} fill="#1e293b" />
-          <Label x={980} y={604} size={19} anchor="middle" color="#e2e8f0" weight={700}>
+          <Label x={980} y={604} size={22} anchor="middle" color="#e2e8f0" weight={700}>
             SPO 복구 = 마지막 체크포인트 로드 + journal replay → L2P 재구성 → VPC/free 재계산 (FR-6.3)
           </Label>
-          <Label x={980} y={640} size={15} anchor="middle" color="#94a3b8">
+          <Label x={980} y={640} size={22} anchor="middle" color="#94a3b8">
             ack된 쓰기는 이 체계 덕에 유실되지 않는다 — journal에 없는 쓰기는 ack도 안 된 쓰기
           </Label>
         </g>

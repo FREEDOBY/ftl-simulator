@@ -18,7 +18,7 @@ const RED = '#f87171';
 const GREEN = '#34d399';
 
 const SceneTitle: React.FC<{n: number; text: string}> = ({n, text}) => (
-  <Label x={240} y={180} size={26} color="#e2e8f0" weight={700}>
+  <Label x={240} y={180} size={30} color="#e2e8f0" weight={700}>
     장면 {n}/6 — {text}
   </Label>
 );
@@ -42,16 +42,16 @@ const SceneMap: React.FC = () => {
           <Label x={280 + (i % 2) * 740} y={300 + Math.floor(i / 2) * 210} size={26} color={s.color} weight={700}>
             {s.k}. {s.name}
           </Label>
-          <Label x={280 + (i % 2) * 740} y={340 + Math.floor(i / 2) * 210} size={16} color="#cbd5e1">{s.sub}</Label>
-          <Label x={280 + (i % 2) * 740} y={386 + Math.floor(i / 2) * 210} size={15} color="#94a3b8">→ {s.note}</Label>
+          <Label x={280 + (i % 2) * 740} y={340 + Math.floor(i / 2) * 210} size={22} color="#cbd5e1">{s.sub}</Label>
+          <Label x={280 + (i % 2) * 740} y={386 + Math.floor(i / 2) * 210} size={22} color="#94a3b8">→ {s.note}</Label>
         </g>
       ))}
       <g opacity={t >= 100 ? 1 : 0}>
         <rect x={240} y={700} width={1400} height={88} rx={12} fill="#1e293b" />
-        <Label x={940} y={736} size={18} anchor="middle" color="#e2e8f0" weight={700}>
+        <Label x={940} y={736} size={22} anchor="middle" color="#e2e8f0" weight={700}>
           원칙: 쓰기 실패는 재기록으로 공짜 복구 · 읽기 실패는 예방이 본질 · 틀린 데이터는 절대 반환하지 않는다
         </Label>
-        <Label x={940} y={768} size={14} anchor="middle" color="#94a3b8">
+        <Label x={940} y={768} size={22} anchor="middle" color="#94a3b8">
           이 지도의 전 항목이 NandMock ErrorInject/PowerCut의 주입 요구 시나리오다
         </Label>
       </g>
@@ -62,39 +62,39 @@ const SceneMap: React.FC = () => {
 // ─── 2. [A] 쓰기 실패 ───
 const SceneWrite: React.FC = () => {
   const t = useCurrentFrame();
-  const steps = ['① 데이터 재기록 — 버퍼/원본이 아직 있다 (ack·CAS 전)', '② 블록의 기존 valid를 rebuild 이동 (DataRelocator)', '③ grown BB 등록·격리 — free pool 영구 제외 (FR-5.3)'];
+  const steps = ['① 데이터 재기록 — 버퍼/원본이 아직 있다 (ack·CAS 전)', '② 기존 valid rebuild 이동 — DataRelocator가 수행', '③ grown BB 등록·격리 — free pool 영구 제외 (FR-5.3)'];
   return (
     <g>
       <SceneTitle n={2} text="[A] 쓰기 실패 — ack 전이라 데이터는 안전하다 (FR-5.2)" />
       {/* A1 program fail — 메인 흐름 */}
       <Cell x={240} y={240} w={1440} h={240} stroke={RED} rx={12} />
-      <Label x={270} y={278} size={19} color={RED} weight={700}>A1. program fail — 쓰는 순간 블록이 죽음 (RTBB)</Label>
+      <Label x={270} y={278} size={22} color={RED} weight={700}>A1. program fail — 쓰는 순간 블록이 죽음 (RTBB)</Label>
       {steps.map((s, i) => (
         <g key={i} opacity={t >= 35 + i * 30 ? 1 : 0.15}>
           <Cell x={290 + i * 460} y={310} w={430} h={110}
             stroke={t >= 35 + i * 30 ? ACTIVE : '#334155'} rx={10} />
-          <Label x={310 + i * 460} y={348} size={15} color="#e2e8f0" weight={700}>{s.split(' — ')[0]}</Label>
-          <Label x={310 + i * 460} y={378} size={13} color="#94a3b8">{s.split(' — ')[1]}</Label>
+          <Label x={310 + i * 460} y={348} size={22} color="#e2e8f0" weight={700}>{s.split(' — ')[0]}</Label>
+          <Label x={310 + i * 460} y={378} size={22} color="#94a3b8">{s.split(' — ')[1]}</Label>
           {i < 2 ? (
             <Label x={290 + i * 460 + 444} y={372} size={22} color={t >= 65 + i * 30 ? ACTIVE : '#334155'}>→</Label>
           ) : null}
         </g>
       ))}
-      <Label x={290} y={452} size={13} color={t >= 125 ? '#94a3b8' : '#334155'}>
+      <Label x={290} y={452} size={22} color={t >= 125 ? '#94a3b8' : '#334155'}>
         host는 모른다 — ack는 재기록 성공 후에 나간다 · GC 이동 중이었다면 원본이 아직 valid (CAS 전)
       </Label>
       {/* A2 / A3 */}
       <g opacity={t >= 125 ? 1 : 0.15}>
         <Cell x={240} y={520} w={700} h={150} stroke="#64748b" rx={12} />
-        <Label x={270} y={558} size={17} color="#e2e8f0" weight={700}>A2. erase fail</Label>
-        <Label x={270} y={592} size={14} color="#94a3b8">반납 중 실패 — 블록은 전부 invalid라 구출할 것 없음</Label>
-        <Label x={270} y={620} size={14} color="#94a3b8">→ 등록·격리만 하면 끝 (가장 싼 실패)</Label>
+        <Label x={270} y={558} size={22} color="#e2e8f0" weight={700}>A2. erase fail</Label>
+        <Label x={270} y={592} size={22} color="#94a3b8">반납 중 실패 — 블록은 전부 invalid라 구출할 것 없음</Label>
+        <Label x={270} y={620} size={22} color="#94a3b8">→ 등록·격리만 하면 끝 (가장 싼 실패)</Label>
       </g>
       <g opacity={t >= 145 ? 1 : 0.15}>
         <Cell x={980} y={520} w={700} h={150} stroke="#64748b" rx={12} />
-        <Label x={1010} y={558} size={17} color="#e2e8f0" weight={700}>A3. program pass였지만 품질 불량 (early failure)</Label>
-        <Label x={1010} y={592} size={14} color="#94a3b8">status로는 못 잡는다 — 이후 읽기/patrol에서 정정 비트 과다로 발견</Label>
-        <Label x={1010} y={620} size={14} color="#94a3b8">→ B 경로(reclaim)로 합류 (FR-8.2)</Label>
+        <Label x={1010} y={558} size={22} color="#e2e8f0" weight={700}>A3. program pass였지만 품질 불량 (early failure)</Label>
+        <Label x={1010} y={592} size={22} color="#94a3b8">status로는 못 잡는다 — 이후 읽기/patrol에서 정정 비트 과다로 발견</Label>
+        <Label x={1010} y={620} size={22} color="#94a3b8">→ B 경로(reclaim)로 합류 (FR-8.2)</Label>
       </g>
     </g>
   );
@@ -105,9 +105,9 @@ const SceneRead: React.FC = () => {
   const t = useCurrentFrame();
   const lvl = interpolate(t, [20, 150], [0.1, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const stage = lvl < 0.35 ? 0 : lvl < 0.62 ? 1 : lvl < 0.9 ? 2 : 3; // B1~B4
-  const cards = [
+  const cards: {name: string; act: string; act2?: string; color: string}[] = [
     {name: 'B1. correctable · 임계 이하', act: '정상 — 아무것도 안 함', color: GREEN},
-    {name: 'B2. correctable · 임계 초과', act: '예방 reclaim — UECC 전에 이동 (FR-8.1/8.2) · 블록은 erase 후 정상 재사용 (BB 등록·spare 차감 아님 — 상태 열화일 뿐)', color: ACTIVE},
+    {name: 'B2. correctable · 임계 초과', act: '예방 reclaim — UECC 전에 이동 (FR-8.1/8.2)', act2: '블록은 erase 후 정상 재사용 (BB 등록·spare 차감 아님 — 상태 열화일 뿐)', color: ACTIVE},
     {name: 'B3. UECC → 에스컬레이션', act: 'retry → soft decoding → RAID(구성 시) — 성공 시 반환 + 즉시 reclaim, 반복 블록은 BB 승격', color: '#fb923c'},
     {name: 'B4. UECC → 복구 실패', act: '데이터 유실 확정 — host에 media error 정직 반환 · SMART 집계 (silent corruption 불허)', color: RED},
   ];
@@ -115,33 +115,36 @@ const SceneRead: React.FC = () => {
     <g>
       <SceneTitle n={3} text="[B] 읽기 실패 — ack된 데이터의 위기, 에러율 스펙트럼 대응 (FR-8)" />
       {/* 에러율 게이지 */}
-      <Label x={240} y={255} size={15} color="#94a3b8" weight={700}>RBER (정정 비트 수) ↑</Label>
+      <Label x={240} y={255} size={22} color="#94a3b8" weight={700}>RBER (정정 비트 수) ↑</Label>
       <Cell x={240} y={270} w={90} h={500} stroke="#475569" rx={8} />
       <rect x={244} y={270 + 496 - 492 * lvl} width={82} height={492 * lvl} rx={6}
         fill={stage >= 3 ? RED : stage >= 2 ? '#fb923c' : stage >= 1 ? ACTIVE : GREEN} opacity={0.8} />
-      <Label x={285} y={300} size={12} anchor="middle" color={RED}>UECC</Label>
+      <Label x={285} y={300} size={22} anchor="middle" color={RED}>UECC</Label>
       <line x1={240} y1={372} x2={330} y2={372} stroke={RED} strokeWidth={2} strokeDasharray="4 4" />
       <line x1={240} y1={500} x2={330} y2={500} stroke={ACTIVE} strokeWidth={2} strokeDasharray="4 4" />
-      <Label x={345} y={505} size={12} color={ACTIVE}>reclaim 임계</Label>
-      <Label x={345} y={377} size={12} color={RED}>정정 한계</Label>
+      <Label x={345} y={505} size={22} color={ACTIVE}>reclaim 임계</Label>
+      <Label x={345} y={377} size={22} color={RED}>정정 한계</Label>
       {/* 대응 카드 */}
       {cards.map((c, i) => {
         const on = stage >= i;
         const active = stage === i;
         return (
           <g key={i} opacity={on ? 1 : 0.2}>
-            <Cell x={460} y={262 + i * 128} w={1220} h={112}
+            <Cell x={495} y={262 + i * 128} w={1185} h={112}
               stroke={active ? c.color : on ? '#64748b' : '#334155'} rx={12}
               fill={active ? 'rgba(251,191,36,0.05)' : 'none'} />
-            <Label x={492} y={300 + i * 128} size={17} color={c.color} weight={700}>{c.name}</Label>
-            <Label x={492} y={332 + i * 128} size={14} color="#cbd5e1">{c.act}</Label>
+            <Label x={527} y={c.act2 ? 296 + i * 128 : 300 + i * 128} size={22} color={c.color} weight={700}>{c.name}</Label>
+            <Label x={527} y={c.act2 ? 326 + i * 128 : 332 + i * 128} size={22} color="#cbd5e1">{c.act}</Label>
+            {c.act2 ? (
+              <Label x={527} y={356 + i * 128} size={22} color="#94a3b8">{c.act2}</Label>
+            ) : null}
             {i === 2 && active ? (
               <g>
                 {['retry', 'soft', 'RAID'].map((s, si) => (
                   <g key={s}>
                     <Cell x={1250 + si * 140} y={280 + i * 128} w={120} h={40}
                       stroke={t >= 110 + si * 15 ? ACTIVE : '#475569'} rx={6} />
-                    <Label x={1310 + si * 140} y={306 + i * 128} size={13} anchor="middle"
+                    <Label x={1310 + si * 140} y={306 + i * 128} size={22} anchor="middle"
                       color={t >= 110 + si * 15 ? ACTIVE : '#64748b'} weight={700}>{s}</Label>
                   </g>
                 ))}
@@ -150,7 +153,7 @@ const SceneRead: React.FC = () => {
           </g>
         );
       })}
-      <Label x={460} y={800} size={15} color={stage >= 3 ? '#e2e8f0' : '#334155'} weight={700}>
+      <Label x={495} y={800} size={22} color={stage >= 3 ? '#e2e8f0' : '#334155'} weight={700}>
         핵심: B2(예방)가 일을 잘하면 B3·B4는 드물어야 한다 — patrol·read count가 상시 가동되는 이유
       </Label>
     </g>
@@ -176,12 +179,12 @@ const SceneCause: React.FC = () => {
         return (
           <g key={i} opacity={on ? 1 : 0.15}>
             <Cell x={240} y={240 + i * 92} w={660} h={78} stroke={on ? RED : '#334155'} rx={10} />
-            <Label x={268} y={272 + i * 92} size={15} color="#e2e8f0" weight={700}>{r.cause.split(' — ')[0]}</Label>
-            <Label x={268} y={298 + i * 92} size={13} color="#94a3b8">{r.cause.split(' — ')[1]}</Label>
-            <Label x={940} y={284 + i * 92} size={20} color={on ? ACTIVE : '#334155'}>→</Label>
+            <Label x={268} y={272 + i * 92} size={22} color="#e2e8f0" weight={700}>{r.cause.split(' — ')[0]}</Label>
+            <Label x={268} y={298 + i * 92} size={22} color="#94a3b8">{r.cause.split(' — ')[1]}</Label>
+            <Label x={940} y={284 + i * 92} size={22} color={on ? ACTIVE : '#334155'}>→</Label>
             <Cell x={990} y={240 + i * 92} w={690} h={78} stroke={on ? GREEN : '#334155'} rx={10} />
-            <Label x={1018} y={272 + i * 92} size={15} color="#e2e8f0" weight={700}>{r.fix}</Label>
-            <Label x={1018} y={298 + i * 92} size={12} color="#64748b">{r.mod}</Label>
+            <Label x={1018} y={272 + i * 92} size={22} color="#e2e8f0" weight={700}>{r.fix}</Label>
+            <Label x={1018} y={298 + i * 92} size={22} color="#64748b">{r.mod}</Label>
           </g>
         );
       })}
@@ -200,37 +203,37 @@ const SceneSystem: React.FC = () => {
       {/* D1 메타 보호 */}
       <g opacity={t >= 20 ? 1 : 0.15}>
         <Cell x={240} y={240} w={700} h={210} stroke="#e879f9" rx={12} />
-        <Label x={270} y={278} size={17} color="#e879f9" weight={700}>D1. 메타 영역 자체의 UECC (FR-8.4)</Label>
-        <Label x={270} y={310} size={14} color="#94a3b8">맵 세그먼트 하나 유실 = 논리 4MB가 통째로 날아감 — 사용자 데이터보다 치명적</Label>
+        <Label x={270} y={278} size={22} color="#e879f9" weight={700}>D1. 메타 영역 자체의 UECC (FR-8.4)</Label>
+        <Label x={270} y={310} size={22} color="#94a3b8">세그먼트 1개 유실 = 논리 4MB 소실 — 데이터보다 치명적</Label>
         {['사본 A', '사본 B'].map((n, i) => (
           <g key={i}>
             <Cell x={290 + i * 200} y={335} w={180} h={64} stroke="#e879f9" rx={8}
               fill={t >= 45 ? 'rgba(232,121,249,0.1)' : 'none'} />
-            <Label x={380 + i * 200} y={362 + 8} size={14} anchor="middle" color="#f0abfc" weight={700}>{n} + CRC</Label>
+            <Label x={380 + i * 200} y={362 + 8} size={22} anchor="middle" color="#f0abfc" weight={700}>{n} + CRC</Label>
           </g>
         ))}
-        <Label x={720} y={374} size={13} color="#94a3b8">→ 이중화: 한쪽이 죽어도 복구</Label>
-        <Label x={270} y={432} size={13} color="#64748b">CRC로 silent 손상도 검출 — 메타는 "정확하거나, 틀렸음을 알거나" 둘 중 하나여야 한다</Label>
+        <Label x={700} y={374} size={22} color="#94a3b8">→ 한쪽이 죽어도 복구</Label>
+        <Label x={270} y={432} size={22} color="#64748b">CRC로 silent 손상 검출 — "정확하거나, 틀렸음을 알거나"</Label>
       </g>
       {/* D3 initial BB */}
       <g opacity={t >= 50 ? 1 : 0.15}>
         <Cell x={980} y={240} w={700} h={210} stroke="#64748b" rx={12} />
-        <Label x={1010} y={278} size={17} color="#e2e8f0" weight={700}>D3. initial bad block — 공장 출하 불량 (FR-5.1)</Label>
-        <Label x={1010} y={310} size={14} color="#94a3b8">최초 부팅 때 공장 마킹 전수 스캔 → bad table 등록 → free pool에서 원천 배제</Label>
-        <Label x={1010} y={338} size={14} color="#94a3b8">한 번 영속화하면 끝 — runtime의 grown BB와 같은 명단에서 관리</Label>
-        <Label x={1010} y={400} size={13} color="#64748b">D2. RAID 패리티 동반 손상(이중 실패) → B4로 귀결 — 확률을 낮추는 것만 가능</Label>
+        <Label x={1010} y={278} size={22} color="#e2e8f0" weight={700}>D3. initial bad block — 공장 출하 불량 (FR-5.1)</Label>
+        <Label x={1010} y={310} size={22} color="#94a3b8">첫 부팅 때 공장 마킹 전수 스캔 → bad table 등록 → 원천 배제</Label>
+        <Label x={1010} y={338} size={22} color="#94a3b8">한 번 영속화하면 끝 — runtime의 grown BB와 같은 명단에서 관리</Label>
+        <Label x={1010} y={400} size={22} color="#64748b">D2. RAID 패리티 동반 손상(이중 실패) → B4 귀결</Label>
       </g>
       {/* D4 spare 고갈 → EOL */}
       <g opacity={t >= 75 ? 1 : 0.15}>
         <Cell x={240} y={500} w={1440} h={230} stroke={eol ? RED : '#64748b'} rx={12} />
-        <Label x={270} y={538} size={17} color={eol ? RED : '#e2e8f0'} weight={700}>
+        <Label x={270} y={538} size={22} color={eol ? RED : '#e2e8f0'} weight={700}>
           D4. grown BB 누적 → spare 고갈 → EOL (FR-7.4)
         </Label>
-        <Label x={270} y={580} size={14} color="#94a3b8">spare 블록 잔량</Label>
+        <Label x={270} y={580} size={22} color="#94a3b8">spare 블록 잔량</Label>
         <Cell x={270} y={594} w={1000} h={34} stroke="#475569" rx={6} />
         <rect x={272} y={596} width={996 * spare} height={30} rx={5} fill={spare < 0.1 ? RED : GREEN} />
-        <Label x={1290} y={618} size={13} color={spare < 0.1 ? RED : '#64748b'}>{spare < 0.1 ? '고갈 임박!' : ''}</Label>
-        <Label x={270} y={672} size={15} color={eol ? RED : '#334155'} weight={700}>
+        <Label x={1290} y={618} size={22} color={spare < 0.1 ? RED : '#64748b'}>{spare < 0.1 ? '고갈 임박!' : ''}</Label>
+        <Label x={270} y={672} size={22} color={eol ? RED : '#334155'} weight={700}>
           {eol ? '→ HealthMonitor가 EOL 판정 → read-only 전환: 더는 쓰지 않되, 읽기는 끝까지 보장 (데이터의 존엄사)' : 'HealthMonitor가 잔량을 상시 집계 (SMART)'}
         </Label>
       </g>
@@ -255,8 +258,8 @@ const ScenePrinciples: React.FC = () => {
       {lines.map((l, i) => (
         <g key={i} opacity={t >= 15 + i * 16 ? 1 : 0.12}>
           <Cell x={240} y={240 + i * 98} w={1440} h={84} stroke={t >= 15 + i * 16 ? '#64748b' : '#334155'} rx={10} />
-          <Label x={275} y={274 + i * 98} size={18} color={ACTIVE} weight={700}>{l[0]}</Label>
-          <Label x={275} y={304 + i * 98} size={14} color="#94a3b8">{l[1]}</Label>
+          <Label x={275} y={274 + i * 98} size={22} color={ACTIVE} weight={700}>{l[0]}</Label>
+          <Label x={275} y={304 + i * 98} size={22} color="#94a3b8">{l[1]}</Label>
         </g>
       ))}
     </g>

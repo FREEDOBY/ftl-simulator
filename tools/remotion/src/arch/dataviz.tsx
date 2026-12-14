@@ -67,7 +67,7 @@ export const Cell: React.FC<{
 export const Label: React.FC<{
   x: number; y: number; size?: number; color?: string; weight?: number;
   anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode;
-}> = ({x, y, size = 20, color = '#94a3b8', weight = 400, anchor = 'start', children}) => (
+}> = ({x, y, size = 22, color = '#94a3b8', weight = 400, anchor = 'start', children}) => (
   <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight}
     textAnchor={anchor} style={{fontFamily: FONT}}>{children}</text>
 );

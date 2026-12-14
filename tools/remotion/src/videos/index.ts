@@ -9,6 +9,8 @@ import {readErrorFlow} from './read-error/flow';
 import {slcFoldFlow} from './slc-fold/flow';
 import {writeAggregateVideo} from './write-aggregate/Video';
 import {mapWriteScenariosVideo} from './map-write-scenarios/Video';
+import {superblockAssemblyVideo} from './superblock-assembly/Video';
+import {blockReplaceVideo} from './block-replace/Video';
 import {metaUpdateVideo} from './meta-update/Video';
 import {gcMapFlowVideo} from './gc-map-flow/Video';
 import {mediaFailVideo} from './media-fail/Video';
@@ -31,6 +33,8 @@ export const videos: VideoDef[] = [
   flowVideo(slcFoldFlow),
   // 쓰기/맵 과정 영상 (데이터 패널 + 미니 아키텍처)
   writeAggregateVideo,
+  superblockAssemblyVideo,
+  blockReplaceVideo,
   mapWriteScenariosVideo,
   metaUpdateVideo,
   gcMapFlowVideo,
